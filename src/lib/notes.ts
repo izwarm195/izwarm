@@ -372,6 +372,27 @@ export function dayCommits(d: { commits: number; webCommits: number }): number {
 }
 
 /**
+ * 热力图格子的类别 —— 也是「这一天有没有详情」的唯一判据：
+ * - article：当天有文章发表（主题色）；
+ * - commit：当天有提交，或者有笔记被写过（白格；网页仓库的提交另加金框）；
+ * - empty：什么都没有 —— 不渲染成按钮，点了也没东西可看。
+ *
+ * `touched` 必须算进来：笔记的 createdAt / updatedDate 来自 frontmatter，
+ * 有些日子改过笔记却没有对应的提交记录（提交落在前后一天、或本地还没提交）。
+ * 只按提交判空的话，这些日子在热力图上没有格子，却在单日详情里留了一个永远点不开的节点。
+ */
+export function calendarKind(d: {
+  notes: number;
+  touched: number;
+  commits: number;
+  webCommits: number;
+}): 'article' | 'commit' | 'empty' {
+  if (d.notes > 0) return 'article';
+  if (d.commits + d.webCommits > 0 || d.touched > 0) return 'commit';
+  return 'empty';
+}
+
+/**
  * 提交数 → 着色强度（32%~100%，sqrt 归一）。
  * 热力图格子和「单日详情」里那一个格子必须同色，所以两边都走这一个函数。
  */
@@ -451,6 +472,8 @@ export interface HomeDay {
   updated: Note[];
   /** 当天网站仓库的提交主题，一条一行 */
   commits: string[];
+  /** 当天 Obsidian 库的提交次数：只有库提交、没有文章改动的一天，详情里要说清这一点 */
+  vaultCommits: number;
   /** 当天第一次出现的（子）系列 / 标签 */
   series: string[];
   tags: string[];
@@ -529,19 +552,23 @@ export function getHomeBoard(
     const published = byPublish.get(d.date) ?? [];
     const updated = byTouch.get(d.date) ?? [];
     const commits = webCommits[d.date] ?? [];
-    // 没有任何活动的日子不进详情：热力图上那些空格子点不动，也就不需要它们的一天
-    if (published.length === 0 && updated.length === 0 && commits.length === 0) continue;
     const commitsToday = dayCommits(d);
+    // 热力图亮着的格子必须点得开：判空走 calendarKind，与格子本身同一套规则。
+    // （早先这里只看「文章 / 更新 / 网页提交」，漏掉了「只有 Obsidian 库提交」的日子 ——
+    // 格子在热力图上亮着，点下去 showDay 找不到节点直接 return，表现就是"亮格点不动"。）
+    const kind = calendarKind(d);
+    if (kind === 'empty') continue;
     days.push({
       date: d.date,
       month: d.month,
-      kind: d.notes > 0 ? 'article' : commitsToday > 0 ? 'commit' : 'empty',
+      kind,
       pct: shadeFor(commitsToday, maxCommits),
       web: d.webCommits > 0,
       first: d.date === firstDate,
       published,
       updated,
       commits,
+      vaultCommits: d.commits,
       series: [...seriesFirst].filter(([, day]) => day === d.date).map(([name]) => name),
       tags: [...tagFirst].filter(([, day]) => day === d.date).map(([name]) => name),
       words: published.reduce((sum, note) => sum + countWords(note.body ?? ''), 0),

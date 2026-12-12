@@ -1,5 +1,5 @@
 ---
-import { formatDate, getCalendarData, getCalendarYears } from '../../lib/notes';
+import { calendarKind, formatDate, getCalendarData, getCalendarYears } from '../../lib/notes';
 import type { CalendarDay, CommitActivity, Note } from '../../lib/notes';
 import { icon } from '../../config/media';
 import activity from '../../config/commit-activity.json';
@@ -53,8 +53,10 @@ function shade(commits: number): number {
 function tipFor(day: CalendarDay): string {
   const parts = [day.date];
   if (day.notes > 0) parts.push(`${day.notes} 篇`);
-  parts.push(`Obsidian ${day.commits} 次提交`);
+  if (day.commits > 0) parts.push(`Obsidian ${day.commits} 次提交`);
   if (day.webCommits > 0) parts.push(`网站 ${day.webCommits} 次提交`);
+  // 只有笔记改动、没有提交记录的日子（calendarKind 判成 commit 的那一类）：说清是哪一类活动
+  if (day.commits + day.webCommits === 0 && day.touched > 0) parts.push(`${day.touched} 篇有改动`);
   return parts.join(' · ');
 }
 
@@ -119,7 +121,9 @@ const legend = [
       {cells.map(({ row, col, ...day }) => {
         // 颜色只说两件事：这天有没有文章（色相）、提交了多少（深浅）。
         // 网站仓库的提交另算第三件事，用金框标（data-web），不动底色。
-        const kind = day.notes > 0 ? 'article' : commitsOf(day) > 0 ? 'commit' : 'empty';
+        // 有没有活动统一走 calendarKind：格子和「单日详情」必须同一个判据，
+        // 否则会出现"格子亮着但点不开"或"详情在但找不到入口"。
+        const kind = calendarKind(day);
         const web = day.webCommits > 0 ? '1' : undefined;
         // 第一篇文章那一天整格填金（不看深浅），见 firstDate 的注释
         const first = day.date === firstDate ? '1' : undefined;

@@ -93,6 +93,14 @@ const num = (n: number): string => n.toLocaleString('zh-Hans-CN');
           </section>
         </div>
 
+        {/* 只有库提交、没有文章改动的日子（热力图上是白格 + 深浅）：三栏都是 0，
+            但既然格子在热力图上亮着、点得开，这里就得说明"这一天有什么"。 */}
+        {total === 0 && day.vaultCommits > 0 && (
+          <p class="home-day-note">
+            当天 Obsidian 库有 {day.vaultCommits} 次提交，没有文章发表或更新
+          </p>
+        )}
+
         <footer class="home-day-foot">
           {created.length > 0 && <p class="home-day-created">{created.join(' ')}</p>}
           <p class="home-day-words">

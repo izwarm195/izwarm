@@ -802,6 +802,14 @@ html {
   line-height: 1.7;
   color: var(--text-dim);
 }
+/* 「只有库提交」那一行说明：三栏全空时占住中间的位置，语气比正文弱一档 */
+.home-day-note {
+  flex: none;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  opacity: 0.8;
+}
 .home-day-created {
   overflow-wrap: break-word;
 }
