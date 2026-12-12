@@ -4,6 +4,7 @@ slug: "physics/formula/formulas-vol2"
 description: "第九章 振动 公式总结 —— 简谐振动 · 旋转矢量 · 单摆复摆 · 振动能量 · 振动合成 · 阻尼与受迫振动 · 电磁振荡"
 publishDate: "2026-09-23"
 createdAt: "2026-09-23T00:00:00Z"
+updatedDate: "2026-12-12T10:42:40"
 tags: ["physics","physics-formula","moc"]
 series: ["Physics","Formula"]
 ---

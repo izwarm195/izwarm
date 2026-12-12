@@ -4,7 +4,7 @@ slug: "signals/dcs/ch6"
 description: "（1）同一时刻只允许一个单位提出使用请求，设备只允许该单位使用；"
 publishDate: "2026-10-18"
 createdAt: "2026-10-18T00:00:00Z"
-updatedDate: "2026-11-01T11:23:09"
+updatedDate: "2026-11-22T23:06:35"
 tags: ["signals"]
 series: ["Signals","数字电路与系统"]
 ---

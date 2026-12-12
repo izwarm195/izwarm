@@ -4,6 +4,7 @@ slug: "signals/ecb/differential-amplifier"
 description: "差分放大器（差动放大器）广泛用于集成电路，它由两个对称的共源放大器通过源极电阻 R_{ss} 相耦合而成。"
 publishDate: "2026-11-20"
 createdAt: "2026-11-20T00:00:00Z"
+updatedDate: "2026-11-26T12:07:54"
 tags: ["signals","electronics"]
 series: ["Signals","电子电路基础"]
 ---

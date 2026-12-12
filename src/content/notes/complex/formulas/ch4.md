@@ -4,6 +4,7 @@ slug: "complex/formulas/ch4"
 description: "定理 4.1：复数列问题一律化归为两个实数列。"
 publishDate: "2026-10-17"
 createdAt: "2026-10-17T00:00:00Z"
+updatedDate: "2026-11-28T15:41:31"
 tags: ["complex","complex-formula"]
 series: ["Complex","复变函数定理公式总结"]
 ---

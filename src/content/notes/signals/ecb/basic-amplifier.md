@@ -4,6 +4,7 @@ slug: "signals/ecb/basic-amplifier"
 description: "v_s ：欲放大的输入信号电压， v_s V_{sm} sin omega t ； V_{BB} 、 V_{CC} ：偏置电压； R_L ：负载电阻。"
 publishDate: "2026-11-20"
 createdAt: "2026-11-20T00:00:00Z"
+updatedDate: "2026-11-22T19:52:22"
 tags: ["signals","electronics"]
 series: ["Signals","电子电路基础"]
 ---
@@ -322,12 +323,12 @@ $$
 
 #### 四、小结
 
-| 性能 \ 组态 | 共源（CS） | 共栅（CG） | 共漏（CD） |
-| --- | --- | --- | --- |
-| $R_i$ | $\to\infty$ | $1/g_m$ | $\to\infty$ |
-| $R_o'$ | $r_{ds}$ | $r_{ds}+R_s+g_mR_sr_{ds}$ | $1/g_m$ |
-| $R_o$ | $r_{ds}\parallel R_D\approx R_D$ | $R_o'\parallel R_D\approx R_D$ | $1/g_m$ |
-| $A_v$ | $-g_m(r_{ds}\parallel R_o\parallel R_L)$ | $g_m(r_{ds}\parallel R_D\parallel R_L)$ | $\approx1$ |
+| 性能 \ 组态 | 共源（CS）                           | 共栅（CG）                                  | 共漏（CD）      |
+| ------- | -------------------------------- | --------------------------------------- | ----------- |
+| $R_i$   | $\to\infty$                      | $1/g_m$                                 | $\to\infty$ |
+| $R_o'$  | $r_{ds}$                         | $r_{ds}+R_s+g_mR_sr_{ds}$               | $1/g_m$     |
+| $R_o$   | $r_{ds}\parallel R_D\approx R_D$ | $R_o'\parallel R_D\approx R_D$          | $1/g_m$     |
+| $A_v$   | $-g_m( R_o\parallel R_L)$        | $g_m(r_{ds}\parallel R_D\parallel R_L)$ | $\approx1$  |
 
 ### 4.2.2 共射、共基和共集放大器的性能
 

@@ -212,6 +212,9 @@ async function walk(dir, vaultRel = '') {
   }
   for (const e of entries) {
     if (e.name.startsWith('.') || SKIP_DIRS.has(e.name)) continue;
+    // 下划线开头 = 工作区草稿 / 生成中间产物（如 figs/ch8/_gen/页码对照.md，
+    // 里面是教材页码与本机路径的对照表）。它们不是笔记，发到站上就是泄漏本机路径。
+    if (e.name.startsWith('_')) continue;
     if (e.isFile() && SKIP_FILES.has(e.name)) continue;
     const full = path.join(dir, e.name);
     const rel = path.join(vaultRel, e.name);
