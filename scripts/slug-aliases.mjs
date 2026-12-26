@@ -23,6 +23,8 @@ export const SEGMENT_ALIASES = {
   '《数字电路与系统》李文渊第2版 习题&解答': 'dcs-exercises',
   '器件端口术语表': 'device-ports',
   '期中复习（一）': 'midterm-review-1',
+  '期末设计题专项（组合 + 同步时序）': 'final-design-problems', // frontmatter title 带空格
+  '期末设计题专项（组合+同步时序）': 'final-design-problems', // 文件名兜底
 
   // ---- 电子电路基础（模拟部分）----
   // 目录已压成 ecb/，文件名里的「电子电路基础 」前缀不再进 URL
@@ -32,6 +34,10 @@ export const SEGMENT_ALIASES = {
   '小信号模型速算': 'small-signal-quick',
   '电子电路基础 25-26 期中选填 批改与加练': 'midterm-25-26-fill-in',
   '电子电路基础 习题分类 第4章': 'exercise-ch4',
+  '电子电路基础 习题分类 第5-6章': 'exercise-ch5-6',
+  '电子电路基础 多级放大器': 'multi-stage-amplifier',
+  '电子电路基础 负反馈放大器': 'negative-feedback-amplifier',
+  '电子电路基础 集成运放及其应用': 'integrated-op-amp',
   '电子电路基础 公式背诵表 4.1-4.4': 'formula-sheet-4-1',
   '电子电路基础 模拟卷 A B（4.4 及以前）': 'mock-exam-a-b',
   '结型场效应管 直流工作点': 'jfet-bias',
@@ -47,6 +53,7 @@ export const SEGMENT_ALIASES = {
   '复变函数 - 第5次作业': 'assignment-5',
   '复变函数 - 第6次作业': 'assignment-6',
   '复变函数 - 第7次作业': 'assignment-7',
+  '复变函数 - 第8次作业': 'assignment-8',
   '复变函数 - 第一次作业': 'assignment-1',
   '第一次作业': 'assignment-1',
   // 课堂笔记在 vault 里自成一个子目录（第一章 … 第七章 + 附录 + 总目录）：
@@ -60,6 +67,12 @@ export const SEGMENT_ALIASES = {
   // 「核心题型汇总」同样是「子目录 + 同名 MOC」：目录压成 core-problems，MOC 走 toc。
   '复变函数核心题型汇总': 'core-problems',
   '《复变函数》核心题型汇总': 'toc',
+  // 历年期末试卷自成一个子目录：目录压成 final-exams，四份按学年后缀命名
+  '复变函数期末试卷': 'final-exams',
+  '复变函数期末试卷 21-22': '21-22',
+  '复变函数期末试卷 22-23': '22-23',
+  '复变函数期末试卷 23-24': '23-24',
+  '复变函数期末试卷 24-25': '24-25',
 
   // ---- 信号与系统 ----
   'Signals & System 总目录': 'toc',
@@ -98,6 +111,7 @@ export const SEGMENT_ALIASES = {
   '第13次作业 热力学第一定律及其在准静态过程中的应用（13-13 ~ 13-23）': 'ch13-hw13',
   '第14次作业 循环过程与卡诺循环（13-24 ~ 13-34）': 'ch13-hw14',
   '第15次作业 熵变的计算 黑体热辐射（13-36 ~ 15-10）': 'ch13-hw15',
+  '第16次作业 康普顿散射 氢原子光谱与玻尔理论（15-14 ~ 15-18）': 'ch15-hw16',
   // 热学单元测验不挂章节（vault 里单独放在 Physics/Exercise/热学/）：目录压成 thermal，
   // 与「振动 / 波动」两篇测验的 quiz-* 命名对齐。
   '热学': 'thermal',
