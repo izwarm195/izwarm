@@ -118,6 +118,16 @@ function slugify(s) {
  */
 function parseDateStr(s, yearHint) {
   if (!s) return null;
+  // gray-matter（js-yaml）会把未加引号的 `Date: 2026-12-26` 解析成 Date 对象。
+  // 以前直接 String(s)，得到的是 "Fri Dec 26 2026 ..." 这种本地化文本，下面
+  // 所有正则都匹配不上，声明日期就被无声忽略，退回清单 / git 首次提交日期 ——
+  // 归档和热力图于是按“文件创建 / 提交日”而不是作者声明的日期排列。
+  if (s instanceof Date) {
+    if (Number.isNaN(s.getTime())) return null;
+    const iso = s.toISOString();
+    // 只有日期、没有时刻的值按日历日输出；带时刻的保留 UTC 时间。
+    return iso.endsWith('T00:00:00.000Z') ? iso.slice(0, 10) : iso;
+  }
   const raw = String(s).trim();
   // 完整年份的 ISO 日期（frontmatter 的 Date / created / created_at 常直接这么写）。
   // 原来只认两位年份，`Date: 2026-09-07` 一路落到 null，笔记日期只能退回

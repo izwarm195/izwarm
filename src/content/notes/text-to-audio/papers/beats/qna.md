@@ -3,7 +3,7 @@ title: "BEATs 追问记录"
 slug: "text-to-audio/papers/beats/qna"
 description: "下面按 BEATs 下游推理任务 给出形状；同时区分 tokenizer 推理和 MAM 预测。"
 publishDate: "2026-10-21"
-createdAt: "2026-10-21T00:00:00Z"
+createdAt: "2026-10-21"
 updatedDate: "2026-10-21T21:48:26"
 tags: ["文献","QNA","BEATs","自监督预训练","音频编码器","text-to-audio"]
 series: ["Text-to-Audio","Papers","BEATs"]

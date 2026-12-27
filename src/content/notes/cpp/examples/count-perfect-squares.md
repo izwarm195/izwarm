@@ -3,7 +3,7 @@ title: "完全平方数计数"
 slug: "cpp/examples/count-perfect-squares"
 description: "GESPPASS — GESP C++ 等级认证真题刷题平台:逐题精讲、智能推题、限时模考、错题本、打卡积分。"
 publishDate: "2026-08-26"
-createdAt: "2026-08-26T00:00:00Z"
+createdAt: "2026-08-26"
 updatedDate: "2026-08-26T20:27:38"
 tags: ["clippings","cpp"]
 series: ["CPP","Examples"]

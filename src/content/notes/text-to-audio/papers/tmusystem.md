@@ -2,8 +2,8 @@
 title: "The TMU System for the XACLE Challenge: Training Large Audio Language Models with CLAP Pseudo-Labels"
 slug: "text-to-audio/papers/tmusystem"
 description: "TMU System 完整模型架构与训练/预测流程"
-publishDate: "2026-10-21"
-createdAt: "2026-10-21T00:00:00Z"
+publishDate: "2026-10-20"
+createdAt: "2026-10-20"
 updatedDate: "2026-10-21T21:00:45"
 tags: ["文献","XACLE","LALM","CLAP","Batch-A","text-to-audio"]
 series: ["Text-to-Audio","Papers","TMUSystem"]

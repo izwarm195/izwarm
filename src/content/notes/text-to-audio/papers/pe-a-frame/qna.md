@@ -3,7 +3,7 @@ title: "PE-A-Frame 追问记录"
 slug: "text-to-audio/papers/pe-a-frame/qna"
 description: "环境： D: 搞学术 大二暑 TTA xacle .venv_peaf ，权重 D: 搞学术 大二暑 TTA xacle baseline _mine peaf_weights pe a frame small （ model.safetensors 1.76 GB）。"
 publishDate: "2026-10-23"
-createdAt: "2026-10-23T00:00:00Z"
+createdAt: "2026-10-23"
 tags: ["文献","QNA","PE-A-Frame","SED","text-to-audio"]
 series: ["Text-to-Audio","Papers","PE-A-Frame"]
 ---

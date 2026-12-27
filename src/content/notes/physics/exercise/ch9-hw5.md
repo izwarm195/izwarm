@@ -2,7 +2,7 @@
 title: "第6次作业 振动复习（9-17 ~ 9-41）"
 slug: "physics/exercise/ch9-hw5"
 description: "9 17 在一块平板下装有弹簧，平板上放一质量为 1.0 mathrm{kg} 的重物。现使平板沿竖直方向作上下简谐振动，周期为 0.50 mathrm{s} ，振幅为 A 2.0 times10^{ 2} mathrm{m} 。求：（1）平板到最低点时，重物对平板的作用力；（2…"
-publishDate: "2026-11-12"
+publishDate: "2026-10-24"
 createdAt: "2026-11-12T00:00:00Z"
 tags: ["physics","exercise"]
 series: ["Physics","Exercise","第九章 振动"]

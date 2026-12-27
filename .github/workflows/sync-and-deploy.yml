@@ -81,6 +81,25 @@ jobs:
           log-level: verbose
           timeout: 180000
 
+      - name: Refresh CDN cache of home / archive
+        continue-on-error: true # 刷新失败不阻塞 GitHub Pages 部署
+        run: |
+          # 虚拟主机的 CDN 把 HTML 当静态文件缓存，不会随一次 FTP 上传自动失效：
+          # 新文章页 URL 没被缓存过所以能打开，但首页 / Archive 会继续返回旧列表。
+          # 带 Cache-Control: no-cache 的请求会让 CDN 回源重新取一次，把列表页的
+          # 旧缓存换掉；不依赖任何 CDN 管理后台或 API。
+          # 这里必须是 HTTP：当前虚拟主机的 HTTPS 证书不属于这个域名。
+          sleep 5
+          for url in \
+            "http://www.izwarm.top/" \
+            "http://www.izwarm.top/notes/" \
+            "http://www.izwarm.top/notes/archive/" \
+            "http://www.izwarm.top/notes/tags/"; do
+            curl -sS --max-time 30 --retry 3 --retry-delay 5 \
+              -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+              -o /dev/null "$url" || true
+          done
+
   deploy:
     needs: build
     runs-on: ubuntu-latest

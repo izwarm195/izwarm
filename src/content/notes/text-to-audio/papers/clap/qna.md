@@ -3,7 +3,7 @@ title: "CLAP 追问记录"
 slug: "text-to-audio/papers/clap/qna"
 description: "是的，基本可以这样理解，但要把“轴”和“标签”说精确。"
 publishDate: "2026-10-20"
-createdAt: "2026-10-20T00:00:00Z"
+createdAt: "2026-10-20"
 updatedDate: "2026-10-20T17:42:16"
 tags: ["文献","QNA","CLAP","contrastive-learning","text-to-audio"]
 series: ["Text-to-Audio","Papers","CLAP"]

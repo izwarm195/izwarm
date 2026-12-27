@@ -3,7 +3,7 @@ title: "Pushing the Frontier of Audiovisual Perception with Large-Scale Multimod
 slug: "text-to-audio/papers/pe-a-frame"
 description: "PE A Frame 帧级音频 文本对齐全流程"
 publishDate: "2026-10-23"
-createdAt: "2026-10-23T00:00:00Z"
+createdAt: "2026-10-23"
 updatedDate: "2026-10-23T11:32:35"
 tags: ["文献","PE-A-Frame","PE-AV","跨模态对齐","SED","Batch-A","text-to-audio"]
 series: ["Text-to-Audio","Papers","PE-A-Frame"]

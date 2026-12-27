@@ -2,7 +2,7 @@
 title: "第9次作业 偏振光（11-37 ~ 11-40）"
 slug: "physics/exercise/ch11-hw9"
 description: "11 37 今测得从一池静水的表面反射出来的太阳光是线偏振光，问此时太阳处在地平线上的多大仰角处（水的折射率为 1.33）？"
-publishDate: "2026-11-21"
+publishDate: "2026-11-14"
 createdAt: "2026-11-21T00:00:00Z"
 tags: ["physics","exercise"]
 series: ["Physics","Exercise","第十一章 光学"]

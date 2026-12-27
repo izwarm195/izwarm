@@ -3,7 +3,7 @@ title: "SCLAP: Temporal Structural Alignment Improves Localization in Long-Form 
 slug: "text-to-audio/papers/sclap"
 description: "{x }_n (x_1, dots,x_n) 是音频帧嵌入， {y }_m (y_1, dots,y_m) 是文本 token 嵌入； bar{x} 是 均值池化 的音频向量， bar{y} 取文本 CLS ，两者 ell_2 归一化。"
 publishDate: "2026-11-17"
-createdAt: "2026-11-17T00:00:00Z"
+createdAt: "2026-11-17"
 updatedDate: "2026-11-17T09:22:13"
 tags: ["文献","SCLAP","跨模态对齐","optimal-transport","长音频","text-to-audio"]
 series: ["Text-to-Audio","Papers","SCLAP"]

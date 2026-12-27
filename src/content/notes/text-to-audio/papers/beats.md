@@ -2,8 +2,8 @@
 title: "BEATs: Audio Pre-Training with Acoustic Tokenizers"
 slug: "text-to-audio/papers/beats"
 description: "BEATs 迭代预训练架构全图"
-publishDate: "2026-10-21"
-createdAt: "2026-10-21T00:00:00Z"
+publishDate: "2026-10-20"
+createdAt: "2026-10-20"
 tags: ["文献","BEATs","自监督预训练","音频编码器","Batch-A","text-to-audio"]
 series: ["Text-to-Audio","Papers","BEATs"]
 ---

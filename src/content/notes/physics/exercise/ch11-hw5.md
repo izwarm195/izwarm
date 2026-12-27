@@ -2,7 +2,7 @@
 title: "第6次作业 杨氏双缝干涉（11-10 ~ 11-12）"
 slug: "physics/exercise/ch11-hw5"
 description: "11 10 在双缝干涉实验中，两缝间距为 0.30 mathrm{mm} ，用单色光垂直照射双缝，在离缝 1.20 mathrm{m} 的屏上测得中央明纹一侧第 5 条暗纹与另一侧第 5 条暗纹间的距离为 22.78 mathrm{mm} 。问所用光波长为多少？是什么颜色的光？"
-publishDate: "2026-11-12"
+publishDate: "2026-10-24"
 createdAt: "2026-11-12T00:00:00Z"
 tags: ["physics","exercise"]
 series: ["Physics","Exercise","第十一章 光学"]

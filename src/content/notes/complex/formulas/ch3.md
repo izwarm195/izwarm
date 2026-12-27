@@ -4,6 +4,7 @@ slug: "complex/formulas/ch3"
 description: "C 为有向曲线， delta max Delta s_{k} ；闭曲线记 oint_{C} 。"
 publishDate: "2026-10-17"
 createdAt: "2026-10-17T00:00:00Z"
+updatedDate: "2026-12-26T10:13:17"
 tags: ["complex","complex-formula"]
 series: ["Complex","复变函数定理公式总结"]
 ---

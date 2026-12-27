@@ -2,7 +2,7 @@
 title: "单元测验 波动部分"
 slug: "physics/exercise/quiz-wave"
 description: "(A) 平衡位置 (B) 波峰 (C) 最大位移处 (D) 离平衡位置 A/2 处"
-publishDate: "2026-11-12"
+publishDate: "2026-10-22"
 createdAt: "2026-11-12T00:00:00Z"
 updatedDate: "2026-10-22T17:46:52"
 tags: ["physics","exercise"]

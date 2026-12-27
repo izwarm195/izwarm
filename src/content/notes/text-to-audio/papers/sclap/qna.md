@@ -3,7 +3,7 @@ title: "SCLAP 追问记录"
 slug: "text-to-audio/papers/sclap/qna"
 description: "SOTD 是论文中的 Sequence Optimal Transport Distance（序列最优传输距离） ，最早由作者在 20 中提出，用于比较两个 有序序列 。它的核心思想是：不要把序列先池化成全局向量，而是在两个序列的元素之间“运输质量”，得到一个软对齐，同时保持两个…"
 publishDate: "2026-11-17"
-createdAt: "2026-11-17T00:00:00Z"
+createdAt: "2026-11-17"
 updatedDate: "2026-11-17T09:23:39"
 tags: ["文献","QNA","SCLAP","optimal-transport","跨模态对齐","text-to-audio"]
 series: ["Text-to-Audio","Papers","SCLAP"]

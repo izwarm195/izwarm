@@ -2,7 +2,7 @@
 title: "第7次作业 薄膜干涉 单缝衍射（11-14 ~ 11-28）"
 slug: "physics/exercise/ch11-hw6"
 description: "11 14 如图所示，由点 S 发出的 lambda 600 mathrm{nm} 的单色光，自空气射入折射率 n 1.23 的透明物质，再射入空气。若透明物质的厚度为 d 1.0 mathrm{cm} ，入射角 theta 30^{ circ} ，且 SA BC 5.0 mat…"
-publishDate: "2026-11-12"
+publishDate: "2026-10-31"
 createdAt: "2026-11-12T00:00:00Z"
 updatedDate: "2026-11-12T20:23:46"
 tags: ["physics","exercise"]

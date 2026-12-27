@@ -2,7 +2,7 @@
 title: "第4次作业 波的能量 波的干涉（10-21 ~ 10-24）"
 slug: "physics/exercise/ch10-hw4"
 description: "10 21 一列波在介质中传播，其波速 u 1.0 times10^{3} mathrm{m cdot s^{ 1}} ，振幅 A 1.0 times10^{ 4} mathrm{m} ，频率 nu 1.0 times10^{3} mathrm{Hz} 。若介质的密度为 rho …"
-publishDate: "2026-11-11"
+publishDate: "2026-10-09"
 createdAt: "2026-11-11T00:00:00Z"
 tags: ["physics","exercise"]
 series: ["Physics","Exercise","第十章 波动"]

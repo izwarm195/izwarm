@@ -2,7 +2,7 @@
 title: "第5章 组合逻辑电路的分析与设计"
 slug: "signals/dcs/ch5"
 description: "题5.1图(a) 题5.1图(b)"
-publishDate: "2026-09-29"
+publishDate: "2026-09-24"
 createdAt: "2026-09-29T00:00:00Z"
 updatedDate: "2026-10-20T15:49:34"
 tags: ["signals"]

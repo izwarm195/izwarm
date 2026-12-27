@@ -2,7 +2,7 @@
 title: "求第 n 位数字"
 slug: "cpp/examples/nth-digit"
 description: "输入一个正整数 n，输出从 1 开始依次写下所有正整数后，第 n 位上的数字。例如：写下：12345678910111213..."
-publishDate: "2026-07-12"
+publishDate: "2026-07-13"
 createdAt: "2026-07-12T00:00:00Z"
 tags: ["cpp","examples"]
 series: ["CPP","Examples"]

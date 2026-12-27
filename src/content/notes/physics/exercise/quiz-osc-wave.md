@@ -2,7 +2,7 @@
 title: "单元测验 振动部分"
 slug: "physics/exercise/quiz-osc-wave"
 description: "(A) 3E/4, pi (B) E/4, pi/2 (C) E/4, pi (D) 3E/4, pi/2"
-publishDate: "2026-11-12"
+publishDate: "2026-10-22"
 createdAt: "2026-11-12T00:00:00Z"
 updatedDate: "2026-10-22T17:46:52"
 tags: ["physics","exercise"]

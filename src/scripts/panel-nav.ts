@@ -373,15 +373,22 @@ export function initCodeCopy(): void {
 /**
  * 目标页 HTML 预取缓存：悬停链接时先取，点击时直接命中。
  * 上限 3 页（长笔记单页可达数 MB，不能无限堆积）。
+ * 内容会随同步/部署变化，所以条目只在 1 分钟内算有效；超过就重新向 CDN
+ * 验证一次，免得一个开着的标签页永远停在旧首页 / 旧归档。
  */
-const pageCache = new Map<string, string>();
+interface CachedPage {
+  html: string;
+  at: number;
+}
+const pageCache = new Map<string, CachedPage>();
 const inflight = new Map<string, Promise<string>>();
 const CACHE_LIMIT = 3;
+const CACHE_TTL_MS = 60_000;
 /** 面板导航序号：用于丢弃被后续点击取代的过期响应 */
 let navSeq = 0;
 
 function storePage(url: string, html: string): void {
-  pageCache.set(url, html);
+  pageCache.set(url, { html, at: Date.now() });
   while (pageCache.size > CACHE_LIMIT) {
     const oldest = pageCache.keys().next().value;
     if (oldest === undefined) break;
@@ -389,12 +396,22 @@ function storePage(url: string, html: string): void {
   }
 }
 
-async function loadHtml(url: string): Promise<string> {
+function hasFreshPage(url: string): boolean {
   const cached = pageCache.get(url);
-  if (cached !== undefined) return cached;
+  return cached !== undefined && Date.now() - cached.at < CACHE_TTL_MS;
+}
+
+async function loadHtml(url: string): Promise<string> {
+  if (hasFreshPage(url)) return pageCache.get(url)!.html;
+  if (pageCache.has(url)) pageCache.delete(url); // 过期副本：重新向源站验证
   const running = inflight.get(url);
   if (running) return running;
-  const task = fetch(url).then(async (res) => {
+  // 虚拟主机的 CDN 会把 HTML 当成静态文件长期缓存：不重新验证的话，
+  // 文章已经同步/发布，首页与 Archive 仍会拿到上次缓存的旧列表（新文章 URL
+  // 是新的、不受影响，所以表现为“文章页能打开，但主页/归档里没有”）。
+  // no-cache 不是绕过缓存，而是要求 CDN/浏览器拿旧副本去源站验证一次，
+  // 源站有新内容就立刻换新；短时效的 pageCache 仍负责悬停预取后的秒开。
+  const task = fetch(url, { cache: 'no-cache' }).then(async (res) => {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const html = await res.text();
     storePage(url, html);
@@ -410,7 +427,7 @@ async function loadHtml(url: string): Promise<string> {
 
 /** 悬停预取：失败静默（点击时会重新请求并按老逻辑降级整页跳转） */
 export function prefetchPage(url: string): void {
-  if (pageCache.has(url) || inflight.has(url)) return;
+  if (hasFreshPage(url) || inflight.has(url)) return;
   void loadHtml(url).catch(() => undefined);
 }
 
@@ -582,7 +599,7 @@ export async function loadPageIntoPanel(
   const seq = ++navSeq;
   // 换页前的真实状态：必须在 showSkeleton 之前取（它会提前改写 dataset.notesState）
   const prevState = shellEl.dataset.notesState ?? '';
-  const alreadyFetched = pageCache.has(url);
+  const alreadyFetched = hasFreshPage(url);
   if (opts.immediate && !alreadyFetched) showSkeleton(shellEl, stateFromPath(url), opts.title ?? '');
   if (push) history.pushState({}, '', url);
 

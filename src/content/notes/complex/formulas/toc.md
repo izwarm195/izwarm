@@ -4,6 +4,7 @@ slug: "complex/formulas/toc"
 description: "第一章 复数与复变函数 定理公式总结 —— 复数代数运算 · 几何表示与辐角 · 乘幂与方根 · 复球面 · 区域 · 复变函数 · 极限与连续"
 publishDate: "2026-10-17"
 createdAt: "2026-10-17T00:00:00Z"
+updatedDate: "2026-12-26T10:03:14"
 tags: ["complex","complex-formula","moc"]
 series: ["Complex","复变函数定理公式总结"]
 ---

@@ -3,7 +3,7 @@ title: "去旅行"
 slug: "cpp/examples/travel"
 description: "GESPPASS — GESP C++ 等级认证真题刷题平台:逐题精讲、智能推题、限时模考、错题本、打卡积分。"
 publishDate: "2026-08-26"
-createdAt: "2026-08-26T00:00:00Z"
+createdAt: "2026-08-26"
 updatedDate: "2026-08-26T19:42:01"
 tags: ["clippings","cpp"]
 series: ["CPP","Examples"]
